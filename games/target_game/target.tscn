@@ -74,6 +74,7 @@ texture = ExtResource("1_t2jmu")
 [node name="Area2D" type="Area2D" parent="." unique_id=439956160]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1657462941]
+visible = false
 scale = Vector2(2.4, 2.4)
 shape = SubResource("RectangleShape2D_8d2pw")
 

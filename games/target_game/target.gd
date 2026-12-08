@@ -2,9 +2,20 @@ extends Node2D
 
 var target_position = 0
 var clicked = false
+var hue = Color(1.0,1.0,1.0,1.0)
+var golden = false:
+	set(value):
+		if value:
+			hue = Color(randf_range(0,0.2),randf_range(0.85,1.0),randf_range(0.5,0.9),1.0)
+		else:
+			hue = Color(1.0,1.0,1.0,1.0)
+		golden = value
 
 
 func _ready() -> void:
+	randomize()
+	if randi_range(0,10) == 0:
+		golden = true
 	await get_tree().create_timer(Global.max_cooldown).timeout
 	target_position.y = get_viewport().get_visible_rect().size.y + 50
 	while not position.y >= get_viewport().get_visible_rect().size.y + 20:
@@ -16,6 +27,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position += (Vector2(target_position) - position)/15
+	modulate = hue
+
 	
 
 func _input(event: InputEvent) -> void:
@@ -31,7 +44,7 @@ func _input(event: InputEvent) -> void:
 				$particles.visible = true
 				for child in $particles.get_children():
 					child.emitting = true
-				Global.score += (1*Global.score_mult)
+				Global.score += (1*(Global.score_mult+(int(golden)*9)))
 				await $particles.get_child(0).finished
 				self.queue_free()
 			else:
